@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Close the Distance — Life360 Circle Up Framework</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#f9fafb;font-family:'DM Sans',sans-serif;padding:1.5rem;color:#111827;}
+
+.ga{max-width:720px;margin:0 auto;padding:1.5rem 0 2rem;}
+.ga-eyebrow{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#9ca3af;margin-bottom:0.3rem;}
+.ga-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:#1a2b4a;line-height:1.2;margin:0 0 0.2rem;}
+.ga-subtitle{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:#6b7280;margin:0 0 0.4rem;}
+.ga-meta{font-size:12px;color:#9ca3af;margin-bottom:1.25rem;}
+.ga-badge{display:inline-block;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;background:#f3f4f6;border:0.5px solid #d1d5db;border-radius:4px;padding:2px 7px;color:#6b7280;margin-right:4px;}
+
+.ga-tabs{display:flex;gap:0;border-bottom:1px solid #e5e7eb;margin-bottom:1.5rem;flex-wrap:wrap;}
+.ga-tab{font-size:12px;padding:0.45rem 0.85rem;cursor:pointer;color:#6b7280;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s;white-space:nowrap;}
+.ga-tab.active{color:#111827;border-bottom-color:#1a2b4a;font-weight:500;}
+.ga-tab:hover{color:#374151;}
+.ga-panel{display:none;}
+.ga-panel.active{display:block;}
+
+.sec-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#9ca3af;margin-bottom:0.75rem;}
+.intro-block{font-size:13px;line-height:1.8;color:#4b5563;margin-bottom:1.25rem;padding:0.85rem 1rem;background:#f3f4f6;border-radius:8px;border-left:2px solid #d1d5db;}
+.card{background:#f3f4f6;border-radius:12px;padding:0.85rem 1rem;border:0.5px solid #e5e7eb;margin-bottom:0.75rem;}
+.card-title{font-size:13px;font-weight:500;color:#111827;margin-bottom:0.3rem;}
+.card-body{font-size:12px;color:#4b5563;line-height:1.65;}
+.rule{border:none;border-top:0.5px solid #e5e7eb;margin:1.25rem 0;}
+
+/* OVERVIEW */
+.op-hero{background:#f3f4f6;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1rem;border:0.5px solid #e5e7eb;}
+.op-hero-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#1a2b4a;margin-bottom:0.25rem;}
+.op-hero-sub{font-size:13px;color:#4b5563;line-height:1.65;max-width:520px;}
+.op-four{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1rem;}
+.op-card{background:#f3f4f6;border-radius:12px;padding:0.85rem 1rem;border:0.5px solid #e5e7eb;}
+.op-card-num{font-size:22px;font-weight:500;color:#d1d5db;line-height:1;margin-bottom:0.3rem;}
+.op-card-title{font-size:12px;font-weight:500;color:#1a2b4a;margin-bottom:0.25rem;}
+.op-card-body{font-size:11px;color:#4b5563;line-height:1.55;}
+.op-arc-row{display:flex;gap:0;border:0.5px solid #e5e7eb;border-radius:12px;overflow:hidden;margin-bottom:1rem;}
+.op-phase{flex:1;padding:0.55rem 0.4rem;border-right:0.5px solid #e5e7eb;text-align:center;}
+.op-phase:last-child{border-right:none;}
+.op-tag{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;margin-bottom:2px;}
+.op-time{font-size:9px;color:#9ca3af;margin-bottom:3px;}
+.op-name{font-size:10px;font-weight:500;color:#111827;line-height:1.3;}
+.ph-a{background:#E1F5EE;}.ph-a .op-tag{color:#0F6E56;}
+.ph-b{background:#E6F1FB;}.ph-b .op-tag{color:#185FA5;}
+.ph-c{background:#EEEDFE;}.ph-c .op-tag{color:#534AB7;}
+.ph-d{background:#FAEEDA;}.ph-d .op-tag{color:#854F0B;}
+.ph-lun{background:#EAF3DE;}.ph-lun .op-tag{color:#3B6D11;}
+.ph-e{background:#f3f4f6;}.ph-e .op-tag{color:#6b7280;}
+.ph-f{background:#FAECE7;}.ph-f .op-tag{color:#993C1D;}
+.op-un-item{display:flex;gap:0.75rem;font-size:12px;color:#4b5563;line-height:1.55;margin-bottom:0.5rem;}
+.op-un-dot{width:6px;height:6px;border-radius:50%;background:#d1d5db;flex-shrink:0;margin-top:5px;}
+.op-footer{font-size:11px;color:#9ca3af;border-top:0.5px solid #e5e7eb;padding-top:0.75rem;line-height:1.6;margin-top:1rem;}
+
+/* ARC */
+.arc-phases{display:flex;flex-direction:column;gap:0;margin-bottom:1.5rem;border:0.5px solid #e5e7eb;border-radius:12px;overflow:hidden;}
+.arc-phase{display:grid;grid-template-columns:80px 1fr 1fr;border-bottom:0.5px solid #e5e7eb;}
+.arc-phase:last-child{border-bottom:none;}
+.arc-tag-cell{padding:0.75rem;border-right:0.5px solid #e5e7eb;display:flex;flex-direction:column;justify-content:center;}
+.arc-tag{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;margin-bottom:2px;}
+.arc-time{font-size:10px;color:#9ca3af;}
+.arc-main{padding:0.75rem;border-right:0.5px solid #e5e7eb;}
+.arc-name{font-size:13px;font-weight:500;color:#111827;margin-bottom:0.2rem;line-height:1.3;}
+.arc-desc{font-size:11px;color:#4b5563;line-height:1.5;}
+.arc-intent{padding:0.75rem;}
+.arc-intent-label{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:#9ca3af;margin-bottom:0.2rem;}
+.arc-intent-text{font-size:11px;color:#4b5563;line-height:1.5;font-style:italic;}
+.p-eve0a{background:#EEEDFE;}.p-eve0a .arc-tag{color:#534AB7;}
+.p-eve0b{background:#FAEEDA;}.p-eve0b .arc-tag{color:#854F0B;}
+.p-arrive{background:#E1F5EE;}.p-arrive .arc-tag{color:#0F6E56;}
+.p-open{background:#E6F1FB;}.p-open .arc-tag{color:#185FA5;}
+.p-reveal{background:#EEEDFE;}.p-reveal .arc-tag{color:#534AB7;}
+.p-cafe{background:#FAEEDA;}.p-cafe .arc-tag{color:#854F0B;}
+.p-lunch{background:#EAF3DE;}.p-lunch .arc-tag{color:#3B6D11;}
+.p-work{background:#f3f4f6;}.p-work .arc-tag{color:#6b7280;}
+.p-close{background:#FAECE7;}.p-close .arc-tag{color:#993C1D;}
+.p-eve1{background:#E1F5EE;}.p-eve1 .arc-tag{color:#0F6E56;}
+
+/* SESSION PLANS */
+.sp-session{margin-bottom:1.25rem;border:0.5px solid #e5e7eb;border-radius:12px;overflow:hidden;}
+.sp-head{padding:0.65rem 1rem;background:#f3f4f6;border-bottom:0.5px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.3rem;}
+.sp-title{font-size:13px;font-weight:500;color:#111827;}
+.sp-time{font-size:11px;color:#9ca3af;}
+.sp-row{display:grid;grid-template-columns:90px 1fr;border-bottom:0.5px solid #e5e7eb;}
+.sp-row:last-child{border-bottom:none;}
+.sp-rl{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#9ca3af;padding:0.65rem 0.75rem;border-right:0.5px solid #e5e7eb;display:flex;align-items:flex-start;padding-top:0.75rem;}
+.sp-rc{font-size:12px;color:#4b5563;padding:0.65rem 0.85rem;line-height:1.65;}
+.sp-rc strong{color:#111827;font-weight:500;}
+.sp-rc em{font-style:italic;}
+.sp-pivot{background:#f9fafb;}
+.output-badge{display:inline-block;font-size:10px;background:#E1F5EE;border:0.5px solid #9FE1CB;border-radius:4px;padding:2px 8px;color:#0F6E56;font-weight:500;margin-bottom:0.4rem;}
+
+/* PRE-WORK */
+.pw-step{display:flex;gap:1rem;padding:0.65rem 0;border-bottom:0.5px solid #e5e7eb;}
+.pw-step:last-child{border-bottom:none;}
+.pw-when{font-size:11px;color:#9ca3af;min-width:72px;padding-top:2px;font-weight:500;}
+.pw-what{font-size:13px;font-weight:500;color:#111827;margin-bottom:0.15rem;}
+.pw-detail{font-size:12px;color:#4b5563;line-height:1.6;}
+
+/* DAY 2 */
+.d2-section{background:#f3f4f6;border-radius:12px;padding:1rem 1.25rem;border:0.5px solid #e5e7eb;margin-bottom:0.75rem;}
+.d2-title{font-size:13px;font-weight:500;color:#111827;margin-bottom:0.4rem;}
+.d2-body{font-size:12px;color:#4b5563;line-height:1.7;}
+.brief-item{display:flex;gap:0.75rem;padding:0.5rem 0;border-bottom:0.5px solid #e5e7eb;}
+.brief-item:last-child{border-bottom:none;padding-bottom:0;}
+.brief-num{font-size:14px;font-weight:500;color:#d1d5db;min-width:20px;line-height:1.3;}
+.brief-text{font-size:12px;color:#4b5563;line-height:1.65;}
+.brief-text strong{color:#111827;font-weight:500;}
+
+/* OUTPUTS */
+.output-card{background:#f3f4f6;border-radius:12px;padding:0.85rem 1rem;border:0.5px solid #e5e7eb;margin-bottom:0.75rem;}
+.output-card-title{font-size:13px;font-weight:500;color:#111827;margin-bottom:0.3rem;}
+.output-card-body{font-size:12px;color:#4b5563;line-height:1.65;}
+
+/* NOT DO */
+.nd-item{font-size:13px;color:#4b5563;line-height:1.6;padding:0.6rem 0;border-bottom:0.5px solid #e5e7eb;display:flex;gap:0.6rem;}
+.nd-item:last-child{border-bottom:none;padding-bottom:0;}
+.nd-x{color:#9ca3af;font-size:12px;flex-shrink:0;padding-top:2px;}
+.ritual{border-radius:12px;padding:1.1rem 1.25rem;border:0.5px solid #d1d5db;margin-top:1rem;background:#fff;}
+.ritual-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:#111827;margin-bottom:0.4rem;}
+
+/* FRAMEWORKS */
+.fw-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1rem;}
+.fw-card{background:#f3f4f6;border-radius:12px;padding:0.85rem 1rem;border:0.5px solid #e5e7eb;}
+.fw-name{font-size:13px;font-weight:500;color:#1a2b4a;margin-bottom:0.2rem;}
+.fw-author{font-size:11px;color:#9ca3af;margin-bottom:0.4rem;font-style:italic;}
+.fw-desc{font-size:12px;color:#4b5563;line-height:1.6;}
+.fw-role{font-size:11px;color:#9ca3af;margin-top:0.4rem;padding-top:0.4rem;border-top:0.5px solid #e5e7eb;font-style:italic;}
+
+/* SOCIAL */
+.eve-card{border-radius:12px;padding:1.1rem 1.25rem;margin-bottom:0.85rem;border:0.5px solid #d1d5db;background:#fff;position:relative;overflow:hidden;}
+.eve-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;}
+.eve-d0a::before{background:#534AB7;}
+.eve-d0b::before{background:#854F0B;}
+.eve-d1::before{background:#0F6E56;}
+.eve-label{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#9ca3af;margin-bottom:0.3rem;}
+.eve-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:#111827;margin-bottom:0.5rem;}
+.eve-body{font-size:13px;color:#4b5563;line-height:1.75;}
+.eve-p-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#9ca3af;margin-bottom:0.3rem;margin-top:0.75rem;}
+.eve-principle{display:flex;gap:0.6rem;font-size:12px;color:#4b5563;line-height:1.55;margin-bottom:0.4rem;}
+.eve-dot{width:5px;height:5px;border-radius:50%;background:#d1d5db;flex-shrink:0;margin-top:5px;}
+</style>
+</head>
+<body>
+<div class="ga">
+  <div class="ga-eyebrow">Gathering plan — sample submission</div>
+  <div class="ga-title">Close the Distance</div>
+  <div class="ga-subtitle">A two-day design framework for Life360's Circle Up</div>
+  <div class="ga-meta">Prepared by Maria Taydem, PMP &nbsp;·&nbsp;
+    <span class="ga-badge">full-company offsite</span>
+    <span class="ga-badge">2 days</span>
+    <span class="ga-badge">~500 attendees</span>
+  </div>
+
+  <div class="ga-tabs">
+    <div class="ga-tab active" data-tab="overview">Overview</div>
+    <div class="ga-tab" data-tab="prework">Pre-work</div>
+    <div class="ga-tab" data-tab="arc">Day 1 arc</div>
+    <div class="ga-tab" data-tab="sessions">Session plans</div>
+    <div class="ga-tab" data-tab="day2">Day 2</div>
+    <div class="ga-tab" data-tab="outputs">Outputs</div>
+    <div class="ga-tab" data-tab="social">Social arc</div>
+    <div class="ga-tab" data-tab="notdo">What we won't do</div>
+    <div class="ga-tab" data-tab="frameworks">Frameworks</div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="ga-panel active" id="tab-overview">
+    <div class="op-hero">
+      <div class="op-hero-title">Close the Distance</div>
+      <div class="op-hero-sub">Life360's mission is to keep people close to the ones they love. The Circle Up should do the same thing internally. Day 1 closes the distance between the 500 people who build that mission. Day 2 gives every team the space to ask: what does that mean for us?</div>
+    </div>
+    <div class="intro-block">This design starts from a different question: not "what do we want people to <em>know</em> when they leave" but "what do we want people to <em>feel, decide, and build</em> — and what has to be true for that to happen?" The gathering produces something that outlasts it.</div>
+    <div class="sec-label">Four things that make this different</div>
+    <div class="op-four">
+      <div class="op-card"><div class="op-card-num">01</div><div class="op-card-title">Your words arrive before you do</div><div class="op-card-body">Pre-work prompts collect 500 voices. A Digi-Analog synthesis weaves them into a shared statement that lives in the room when people walk in.</div></div>
+      <div class="op-card"><div class="op-card-num">02</div><div class="op-card-title">The product is part of the gathering</div><div class="op-card-body">Opt-in journey maps show travelers converging in real time — using the same connection technology Life360 builds for families.</div></div>
+      <div class="op-card"><div class="op-card-num">03</div><div class="op-card-title">Tension sessions produce real artifacts</div><div class="op-card-body">Four sessions built from Life360's actual strategic priorities. Each produces a written output that goes to leadership the next morning.</div></div>
+      <div class="op-card"><div class="op-card-num">04</div><div class="op-card-title">Day 2 turns the company into the team</div><div class="op-card-body">Teams own Day 2 — but each connects their work to one of the four company-wide strategic tensions. The gathering opens into something, not closes.</div></div>
+    </div>
+    <div class="sec-label">The arc of Day 1</div>
+    <div class="op-arc-row">
+      <div class="op-phase ph-a"><div class="op-tag">Arrive</div><div class="op-time">8:30</div><div class="op-name">Distance starts closing at the door</div></div>
+      <div class="op-phase ph-b"><div class="op-tag">Open</div><div class="op-time">9:30</div><div class="op-name">Name the purpose out loud</div></div>
+      <div class="op-phase ph-c"><div class="op-tag">Reveal</div><div class="op-time">10:00</div><div class="op-name">The Digi-Analog moment</div></div>
+      <div class="op-phase ph-d"><div class="op-tag">Connect</div><div class="op-time">11:00</div><div class="op-name">World Café conversations</div></div>
+      <div class="op-phase ph-lun"><div class="op-tag">Lunch</div><div class="op-time">12:30</div><div class="op-name">The unhurried hour</div></div>
+      <div class="op-phase ph-e"><div class="op-tag">Work</div><div class="op-time">1:30</div><div class="op-name">Tension sessions</div></div>
+      <div class="op-phase ph-f"><div class="op-tag">Close</div><div class="op-time">5:00</div><div class="op-name">Outputs + ritual close</div></div>
+    </div>
+    <div class="sec-label">What's unexpected about this design</div>
+    <div class="op-un-item"><div class="op-un-dot"></div><span>The gathering begins a week before the offsite — pre-work that makes every employee a co-author of the opening statement.</span></div>
+    <div class="op-un-item"><div class="op-un-dot"></div><span>The lunch hour is designed, not abandoned. The social arc of Day 0 evening puts the city adventure before the work begins, so Day 1 evening is simply the earned dinner.</span></div>
+    <div class="op-un-item"><div class="op-un-dot"></div><span>The afternoon sessions use Life360's real strategic tensions — trust vs. growth, platform unification, global expansion, speed vs. sustainability — and produce written artifacts for leadership.</span></div>
+    <div class="op-un-item"><div class="op-un-dot"></div><span>Leadership responds before the closing ritual — naming what they heard and how it will be used. The conversation is visibly two-way.</span></div>
+    <div class="op-un-item"><div class="op-un-dot"></div><span>"Plan tight, run loose." Every session plan includes a pivot option — because the most adaptive facilitators are always the most prepared ones. The plan is not what we perform. It is what makes genuine presence possible.</span></div>
+    <div class="op-footer">Full session plans, pre-work design, output architecture, social arc, and framework citations in the tabs above. &nbsp;·&nbsp; Prepared by Maria Taydem, PMP &nbsp;·&nbsp; <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6f020e1d060e1b0e160b0a022f08020e0603410c0002">[email&#160;protected]</a></div>
+  </div>
+
+  <!-- PRE-WORK -->
+  <div class="ga-panel" id="tab-prework">
+    <div class="intro-block">The gathering begins before anyone arrives. Pre-work is not homework — done well, it is the first act of the gathering itself. Team leads are briefed three weeks out. The survey goes to all 500 two weeks out. The Digi-Analog synthesis happens one week out.</div>
+    <div class="sec-label">Full pre-work timeline</div>
+    <div class="card" style="padding:0.5rem 1rem;">
+      <div class="pw-step"><div class="pw-when">3 weeks out</div><div><div class="pw-what">Team lead briefing</div><div class="pw-detail">45-min Zoom. Walk all team leads through the two-day arc, the tension question frame, and Day 2 planning. Collect input on what would make Day 2 genuinely valuable. Without this, Day 2 defaults to laptop time.</div></div></div>
+      <div class="pw-step"><div class="pw-when">2 weeks out</div><div><div class="pw-what">Survey sent to all 500</div><div class="pw-detail">Four short prompts via internal survey tool. Estimated time: 3 minutes. Framed as input that will visibly shape Day One.</div></div></div>
+      <div class="pw-step"><div class="pw-when">10 days out</div><div><div class="pw-what">#circle-up Slack channel opens</div><div class="pw-detail">Survey reminder sent. First post: "Your responses are being woven into something you'll see when you walk in the room." The gathering is already underway.</div></div></div>
+      <div class="pw-step"><div class="pw-when">1 week out</div><div><div class="pw-what">Digi-Analog synthesis</div><div class="pw-detail">Facilitator and 1-2 partners weave responses across categories, looking for unexpected cross-column combinations that generate genuine insight.</div></div></div>
+      <div class="pw-step"><div class="pw-when">3 days out</div><div><div class="pw-what">Production complete</div><div class="pw-detail">Statement printed large. Visual display of the weaving process prepared. Table cards ready. Slack channel seeded with travel-day content.</div></div></div>
+    </div>
+    <div class="sec-label" style="margin-top:1rem;">The four pre-work prompts</div>
+    <div class="card">
+      <div style="font-size:13px;color:#111827;padding:0.45rem 0;border-bottom:0.5px solid #e5e7eb;display:flex;gap:0.6rem;line-height:1.5;"><span style="font-size:11px;color:#9ca3af;min-width:18px;padding-top:2px;">1</span><span>Describe Life360's culture in 2-3 words. Not what you wish it were — what you actually experience day to day.</span></div>
+      <div style="font-size:13px;color:#111827;padding:0.45rem 0;border-bottom:0.5px solid #e5e7eb;display:flex;gap:0.6rem;line-height:1.5;"><span style="font-size:11px;color:#9ca3af;min-width:18px;padding-top:2px;">2</span><span>Finish this sentence: "I'm most proud of us when..."</span></div>
+      <div style="font-size:13px;color:#111827;padding:0.45rem 0;border-bottom:0.5px solid #e5e7eb;display:flex;gap:0.6rem;line-height:1.5;"><span style="font-size:11px;color:#9ca3af;min-width:18px;padding-top:2px;">3</span><span>What does a Life360 customer feel when we get it exactly right?</span></div>
+      <div style="font-size:13px;color:#111827;padding:0.45rem 0;display:flex;gap:0.6rem;line-height:1.5;"><span style="font-size:11px;color:#9ca3af;min-width:18px;padding-top:2px;">4</span><span>What do you want Life360 to be known for in five years?</span></div>
+    </div>
+    <div class="card" style="border:0.5px solid #d1d5db;margin-top:0.5rem;background:#fff;">
+      <div class="sec-label">The Digi-Analog process</div>
+      <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:#111827;margin-bottom:0.4rem;">From 500 voices to one shared statement</div>
+      <div style="font-size:12px;color:#4b5563;line-height:1.7;margin-bottom:0.75rem;">Developed through the Organizational Systems Renewal program at Seattle University. Moves collective input through three phases: discrete individual input (Digital), unexpected cross-category weaving by the facilitator, and synthesis into flowing collective language (Analog). The output belongs to everyone because everyone is in it.</div>
+      <div style="background:#f3f4f6;border-radius:8px;padding:0.85rem 1rem;border:0.5px solid #e5e7eb;">
+        <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#9ca3af;margin-bottom:0.4rem;">Facilitator's responsibility</div>
+        <div style="font-size:12px;color:#4b5563;line-height:1.65;font-style:italic;">The integrity of the process depends entirely on the synthesizer's honesty. If the weaving serves a predetermined message, people will feel it. The facilitator must be genuinely open to being surprised. If the synthesis reveals something uncomfortable, that is the most valuable output it can produce.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 1 ARC -->
+  <div class="ga-panel" id="tab-arc">
+    <div class="sec-label">Emotional arc — Day 1</div>
+    <div class="arc-phases">
+      <div class="arc-phase p-arrive"><div class="arc-tag-cell"><div class="arc-tag">Arrive</div><div class="arc-time">8:30–9:30</div></div><div class="arc-main"><div class="arc-name">Closing the distance starts at the door</div><div class="arc-desc">Structured arrival. Cross-functional seating. Raw pre-work words floating on screens — arriving, like the people are.</div></div><div class="arc-intent"><div class="arc-intent-label">Feel</div><div class="arc-intent-text">Curiosity. This is intentional. This is different.</div></div></div>
+      <div class="arc-phase p-open"><div class="arc-tag-cell"><div class="arc-tag">Open</div><div class="arc-time">9:30–10:00</div></div><div class="arc-main"><div class="arc-name">Name the purpose out loud</div><div class="arc-desc">Leadership opens with one story, one honest question. Not metrics. The room listens before it performs.</div></div><div class="arc-intent"><div class="arc-intent-label">Feel</div><div class="arc-intent-text">Presence. Permission to be here for something real.</div></div></div>
+      <div class="arc-phase p-reveal"><div class="arc-tag-cell"><div class="arc-tag">Reveal</div><div class="arc-time">10:00–11:00</div></div><div class="arc-main"><div class="arc-name">The Digi-Analog moment</div><div class="arc-desc">Synthesized statement revealed. Weaving process made visible. Table groups react. One live refinement. Read aloud together.</div></div><div class="arc-intent"><div class="arc-intent-label">Feel</div><div class="arc-intent-text">Recognition. "That's mine. I'm in there."</div></div></div>
+      <div class="arc-phase p-cafe"><div class="arc-tag-cell"><div class="arc-tag">Connect</div><div class="arc-time">11:00–12:30</div></div><div class="arc-main"><div class="arc-name">World Café conversations</div><div class="arc-desc">Three rotating rounds. Questions build across rounds. Morning connection earns afternoon candor.</div></div><div class="arc-intent"><div class="arc-intent-label">Feel</div><div class="arc-intent-text">Connected to people I don't usually talk to.</div></div></div>
+      <div class="arc-phase p-lunch"><div class="arc-tag-cell"><div class="arc-tag">Lunch</div><div class="arc-time">12:30–1:30</div></div><div class="arc-main"><div class="arc-name">The unhurried hour</div><div class="arc-desc">Third cross-functional seating assignment. One table prompt. Designed, not defaulted.</div></div><div class="arc-intent"><div class="arc-intent-label">Feel</div><div class="arc-intent-text">Unhurried. Genuinely curious about the person across from me.</div></div></div>
+      <div class="arc-phase p-work"><div class="arc-tag-cell"><div class="arc-tag">Work</div><div class="arc-time">1:30–4:45</div></div><div class="arc-main"><div class="arc-name">Tension sessions</div><div class="arc-desc">Four parallel tracks. Real strategic questions. Written artifacts that go to leadership tonight.</div></div><div class="arc-intent"><div class="arc-intent-label">Feel</div><div class="arc-intent-text">Agency. This gathering produces something real.</div></div></div>
+      <div class="arc-phase p-close"><div class="arc-tag-cell"><div class="arc-tag">Close</div><div class="arc-time">4:45–5:30</div></div><div class="arc-main"><div class="arc-name">Outputs + ritual close</div><div class="arc-desc">Session outputs read aloud. Leadership responds with a named commitment. Closing ritual. Statement read aloud one final time.</div></div><div class="arc-intent"><div class="arc-intent-label">Feel</div><div class="arc-intent-text">Seen. Something was built.</div></div></div>
+    </div>
+    <div style="font-size:12px;color:#9ca3af;line-height:1.6;padding:0.75rem 1rem;background:#f3f4f6;border-radius:8px;border:0.5px solid #e5e7eb;">Day 2 follows the next morning. Teams own the structure. The Digi-Analog statement travels into every room. See Day 2 tab.</div>
+  </div>
+
+  <!-- SESSION PLANS -->
+  <div class="ga-panel" id="tab-sessions">
+    <div class="intro-block">Plan tight, run loose. Every session is fully specified in advance so the facilitation team can adapt freely without losing the thread. The plan is not a script — it is the foundation that makes genuine presence possible.</div>
+
+    <div class="sp-session">
+      <div class="sp-head"><div class="sp-title">Arrival + atmosphere</div><div class="sp-time">8:30–9:30</div></div>
+      <div class="sp-row"><div class="sp-rl">Intent</div><div class="sp-rc">Signal from the moment of entry that this is intentional. The raw pre-work words are already floating on screens — arriving like the people are.</div></div>
+      <div class="sp-row"><div class="sp-rl">Tech</div><div class="sp-rc">Ambient word cloud on venue screens (raw inputs, not the synthesized statement). Journey map showing opt-in travelers. Table cards face down. Seating chart at entry.</div></div>
+      <div class="sp-row"><div class="sp-rl">Activity</div><div class="sp-rc">Table prompt face up: <em>"Before we begin — write one word for how you're arriving today."</em> Sticky notes collected by table host. No debrief yet.</div></div>
+      <div class="sp-row sp-pivot"><div class="sp-rl">Pivot</div><div class="sp-rc">If attendance is staggered: extend arrival to 9:45, compress opening. Protect the Digi-Analog reveal above everything else.</div></div>
+    </div>
+
+    <div class="sp-session">
+      <div class="sp-head"><div class="sp-title">Opening + Digi-Analog reveal</div><div class="sp-time">9:30–11:00</div></div>
+      <div class="sp-row"><div class="sp-rl">Intent</div><div class="sp-rc">Establish purpose. Surface collective voice. Transfer ownership of the day from leadership to the room.</div></div>
+      <div class="sp-row"><div class="sp-rl">Speaker</div><div class="sp-rc"><strong>CEO Chris Hulls</strong> opens with one specific story — not a strategy update. Ends with the gathering's central question, not an answer. 10 minutes maximum.</div></div>
+      <div class="sp-row"><div class="sp-rl">Reveal</div><div class="sp-rc">Facilitator walks through the Digi-Analog process on screen. Table cards turned face up simultaneously. Statement read aloud by facilitator.</div></div>
+      <div class="sp-row"><div class="sp-rl">Table work</div><div class="sp-rc">15 min: <em>"What resonates? What feels missing?"</em> One response per table. 1-2 live refinements. Final version read aloud together.</div></div>
+      <div class="sp-row sp-pivot"><div class="sp-rl">Pivot</div><div class="sp-rc">If feedback surfaces unexpected tension: name it briefly and hold it for the afternoon. Morning is for connection, not resolution.</div></div>
+    </div>
+
+    <div class="sp-session">
+      <div class="sp-head"><div class="sp-title">World Café conversations</div><div class="sp-time">11:00–12:30</div></div>
+      <div class="sp-row"><div class="sp-rl">Intent</div><div class="sp-rc">Distributed, generative conversation at scale. Build the relationships and candor that make the afternoon's tension sessions genuinely productive.</div></div>
+      <div class="sp-row"><div class="sp-rl">Round 1</div><div class="sp-rc"><em>"Tell me about a moment at Life360 when you felt most alive in this work — what was happening, and what made it possible?"</em></div></div>
+      <div class="sp-row"><div class="sp-rl">Round 2</div><div class="sp-rc"><em>"What's one thing about how Life360 works that you hope never changes as we grow?"</em></div></div>
+      <div class="sp-row"><div class="sp-rl">Round 3</div><div class="sp-rc"><em>"What's the distance you most want to close — between teams, between the product and the mission, between who we are and who we're becoming?"</em></div></div>
+      <div class="sp-row"><div class="sp-rl">Harvest</div><div class="sp-rc">Final 15 min: table hosts share one thread from across three rounds. Facilitator names 3-4 themes that seed the afternoon sessions.</div></div>
+      <div class="sp-row sp-pivot"><div class="sp-rl">Pivot</div><div class="sp-rc">If rotation is slow: drop to 2 rounds — keep Rounds 1 and 3. Protect the harvest.</div></div>
+    </div>
+
+    <div class="sp-session">
+      <div class="sp-head"><div class="sp-title">Lunch — the unhurried hour</div><div class="sp-time">12:30–1:30</div></div>
+      <div class="sp-row"><div class="sp-rl">Intent</div><div class="sp-rc">The informal hour is as designed as the formal one. Morning conversations deepen into something more personal.</div></div>
+      <div class="sp-row"><div class="sp-rl">Seating</div><div class="sp-rc">Third cross-functional assignment — different from morning table and World Café table.</div></div>
+      <div class="sp-row"><div class="sp-rl">Prompt</div><div class="sp-rc"><em>"What brought you to Life360 — and what keeps you here?"</em> No facilitation. No debrief. Just a question that makes the meal something other than small talk.</div></div>
+      <div class="sp-row sp-pivot"><div class="sp-rl">Pivot</div><div class="sp-rc">If morning ran long: shorten to 45 min but keep the seating and the prompt. Do not turn it into a working lunch.</div></div>
+    </div>
+
+    <div class="sp-session">
+      <div class="sp-head"><div class="sp-title">Tension sessions — four parallel tracks</div><div class="sp-time">1:30–4:45</div></div>
+      <div class="sp-row"><div class="sp-rl">Format</div><div class="sp-rc">Four 45-min sessions, each run twice. Cross-functional groups of 20-25. One question, one provocateur, one scribe. Outputs shared in plenary close.</div></div>
+      <div class="sp-row"><div class="sp-rl">Session A</div><div class="sp-rc"><div class="output-badge">Output: non-negotiables list</div><strong>Trust vs. growth.</strong> <em>"We've built our business on family trust. As we reach 150M users and $1B in revenue, what are we willing to trade — and what is non-negotiable?"</em></div></div>
+      <div class="sp-row"><div class="sp-rl">Session B</div><div class="sp-rc"><div class="output-badge">Output: one Life360 experience statement</div><strong>Three products, one company.</strong> <em>"Life360, Tile, and Jiobit are still three separate experiences. What does it actually feel like to be a unified Life360 — and what has to change?"</em></div></div>
+      <div class="sp-row"><div class="sp-rl">Session C</div><div class="sp-rc"><div class="output-badge">Output: what travels, what doesn't</div><strong>Global vs. local.</strong> <em>"Family looks different in Tokyo than in Tennessee. How do we grow globally without losing what made us worth using in the first place?"</em></div></div>
+      <div class="sp-row"><div class="sp-rl">Session D</div><div class="sp-rc"><div class="output-badge">Output: what we're building to last</div><strong>Speed vs. sustainability.</strong> <em>"2024 was a transformative year. What are we building that will last — and what are we at risk of breaking?"</em> Input for leadership's 2026 operating principles.</div></div>
+      <div class="sp-row sp-pivot"><div class="sp-rl">Pivot</div><div class="sp-rc">If energy flags after parallel sessions: one insight per session in plenary, not a full report-back. Outputs go to leadership in writing.</div></div>
+    </div>
+
+    <div class="sp-session">
+      <div class="sp-head"><div class="sp-title">Closing — outputs + ritual</div><div class="sp-time">4:45–5:30</div></div>
+      <div class="sp-row"><div class="sp-rl">Outputs</div><div class="sp-rc">Each session's scribe reads aloud the single most important line from their group's output. Four sentences total. The room hears what it made.</div></div>
+      <div class="sp-row"><div class="sp-rl">Leadership</div><div class="sp-rc"><strong>CEO or Head of People</strong> responds — not with a plan, but with what shifted for them. Ends with a named commitment: how these outputs will be used, and by when.</div></div>
+      <div class="sp-row"><div class="sp-rl">Ritual</div><div class="sp-rc"><em>"Name one person whose story or perspective you're carrying with you — something that actually shifted how you see something."</em> 2 min reflection. Tables share one. A handful reach the room.</div></div>
+      <div class="sp-row"><div class="sp-rl">Close</div><div class="sp-rc">The Digi-Analog statement read aloud one final time — with the full weight of the day behind it. Music fades in softly. No slides. No recap.</div></div>
+      <div class="sp-row sp-pivot"><div class="sp-rl">Pivot</div><div class="sp-rc">If time is short: keep leadership response and the final reading. These are the two moments that make the day feel complete.</div></div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="ga-panel" id="tab-day2">
+    <div class="intro-block">Day 1 closes the distance across the whole company. Day 2 asks what that means for each team. The structure shifts from cross-functional to functional — but the outputs of Day 1 travel into every room.</div>
+    <div class="d2-section" style="border:0.5px solid #d1d5db;background:#fff;">
+      <div class="d2-title">Why the team lead briefing is non-negotiable</div>
+      <div class="d2-body">Day 2 only works if team leads arrive already invested. A team lead who hears about the tension question frame for the first time on Day 2 morning will treat it as an add-on rather than the connective tissue it is. The three-weeks-out briefing (see Pre-work tab) is the design move that makes Day 2 possible.<br><br>Team leads who were briefed in advance arrive at Day 1 with a different orientation: they're present in the World Café — because they already know what Day 2 holds and they've already thought about which tension their team will claim.</div>
+    </div>
+    <div class="d2-section">
+      <div class="d2-title">The Team Day — structure and freedom</div>
+      <div class="d2-body">Teams own the structure of Day 2. They decide what they work on, how they spend their time, and what they want to walk away with.<br><br>The one shared element: every team selects one of the four tension session outputs from Day 1 and spends part of their day on: <em>"How does our team experience this tension, and what is our role in holding or resolving it?"</em></div>
+    </div>
+    <div class="sec-label">Design principles for Day 2</div>
+    <div class="card" style="padding:0.75rem 1rem;">
+      <div class="brief-item"><div class="brief-num">1</div><div class="brief-text"><strong>Teams own the day.</strong> The facilitation team provides room logistics, a timing guide, and the tension question frame. Everything else belongs to the team.</div></div>
+      <div class="brief-item"><div class="brief-num">2</div><div class="brief-text"><strong>The tension question is the connective tissue.</strong> Each team picks one of the four Day 1 outputs. Their answer can be a question, a commitment, or an honest acknowledgment. The point is engagement, not resolution.</div></div>
+      <div class="brief-item"><div class="brief-num">3</div><div class="brief-text"><strong>The Day 1 statement is in every room.</strong> The Digi-Analog statement is printed at every team's space — not referenced formally, just present.</div></div>
+      <div class="brief-item"><div class="brief-num">4</div><div class="brief-text"><strong>The late-afternoon plenary is brief and generous.</strong> One sentence per team, 20-30 minutes total. Every team hears that every other team was doing the same work.</div></div>
+    </div>
+  </div>
+
+  <!-- OUTPUTS -->
+  <div class="ga-panel" id="tab-outputs">
+    <div class="intro-block">A gathering that produces only a feeling is forgotten by Q3. This design produces five concrete artifacts on Day 1, a Circle Up Commitments document within a week, and a 30-day check-in that signals the conversation was genuinely two-way.</div>
+    <div class="sec-label">Day 1 artifacts</div>
+    <div class="output-card" style="border:0.5px solid #d1d5db;background:#fff;">
+      <div style="display:inline-block;font-size:10px;background:#E1F5EE;border:0.5px solid #9FE1CB;border-radius:4px;padding:2px 8px;color:#0F6E56;font-weight:500;margin-bottom:0.4rem;">The shared statement</div>
+      <div class="output-card-title">The Digi-Analog statement — co-authored by 500</div>
+      <div class="output-card-body">The only output every person contributed to, refined together, and heard read aloud twice — once at the opening, once at the close. The second reading lands completely differently from the first, weighted by everything that happened between. Published in the Commitments document and printed in team spaces after the offsite.</div>
+    </div>
+    <div class="output-card"><div style="display:inline-block;font-size:10px;background:#E1F5EE;border:0.5px solid #9FE1CB;border-radius:4px;padding:2px 8px;color:#0F6E56;font-weight:500;margin-bottom:0.4rem;">Session A output</div><div class="output-card-title">The non-negotiables list</div><div class="output-card-body">What Life360 will not trade for scale — agreed and named in writing. Not a values statement — a specific, accountable list.</div></div>
+    <div class="output-card"><div style="display:inline-block;font-size:10px;background:#E1F5EE;border:0.5px solid #9FE1CB;border-radius:4px;padding:2px 8px;color:#0F6E56;font-weight:500;margin-bottom:0.4rem;">Session B output</div><div class="output-card-title">The one Life360 experience statement</div><div class="output-card-body">What unified Life360 feels like to a customer — in plain language, written by employees across functions.</div></div>
+    <div class="output-card"><div style="display:inline-block;font-size:10px;background:#E1F5EE;border:0.5px solid #9FE1CB;border-radius:4px;padding:2px 8px;color:#0F6E56;font-weight:500;margin-bottom:0.4rem;">Session C output</div><div class="output-card-title">What travels, what doesn't</div><div class="output-card-body">A working framework for international expansion: which values and product assumptions are universal, which flex by market.</div></div>
+    <div class="output-card"><div style="display:inline-block;font-size:10px;background:#E1F5EE;border:0.5px solid #9FE1CB;border-radius:4px;padding:2px 8px;color:#0F6E56;font-weight:500;margin-bottom:0.4rem;">Session D output</div><div class="output-card-title">What we're building to last</div><div class="output-card-body">Practices and cultural norms to protect as growth accelerates. Input for the people team and leadership's 2026 operating principles.</div></div>
+    <div class="rule"></div>
+    <div class="sec-label">Within one week</div>
+    <div class="output-card" style="border:0.5px solid #d1d5db;background:#fff;">
+      <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:#111827;margin-bottom:0.4rem;">The Circle Up Commitments document</div>
+      <div class="output-card-body">Synthesized from all five Day 1 artifacts plus Day 2 team responses. Published to the whole company within a week. Three sections: what we agreed on, what we're working on together, what happens next — with named owners and timelines.<br><br>A 30-day async check-in follows: what's moved, what's stuck? Answers shared with the whole company. This is what separates a Circle Up that mattered from one that felt good in the room and faded in the hallway.</div>
+    </div>
+  </div>
+
+  <!-- SOCIAL ARC -->
+  <div class="ga-panel" id="tab-social">
+    <div class="intro-block">A gathering without joy is just a very expensive series of meetings. The evenings are not a break from the design — they are where the design breathes. Day 0 is for arrival, energy, and play. Day 1 evening is for rest and the exhale that a hard day earns.</div>
+    <div class="eve-card eve-d0a">
+      <div class="eve-label">Day 0 — First stop</div>
+      <div class="eve-title">Welcome reception</div>
+      <div class="eve-body">A warm venue home base from mid-afternoon — not a conference hotel, something that feels like San Francisco. Journey map on one screen. #circle-up channel projected live. People drift in as they arrive. The facilitation team hosts, not facilitates.</div>
+      <div class="eve-p-label">Design principles</div>
+      <div class="eve-principle"><div class="eve-dot"></div><span><strong>Optional and continuous.</strong> No fixed start time. The venue is open from mid-afternoon. Late arrivals are expected and welcomed.</span></div>
+      <div class="eve-principle"><div class="eve-dot"></div><span><strong>Cross-functional by space design.</strong> Standing tables, one communal food station, a single bar. The layout creates natural mixing without announcing it.</span></div>
+      <div class="eve-principle"><div class="eve-dot"></div><span><strong>Light on Life360 branding, heavy on Life360 personality.</strong> Warm, human, a little playful. The product is present on the journey map screen — not promoted.</span></div>
+    </div>
+    <div class="eve-card eve-d0b">
+      <div class="eve-label">Day 0 — Second stop</div>
+      <div class="eve-title">The city as the gathering</div>
+      <div class="eve-body">Small cross-functional groups of 8-10 form organically from whoever is at the reception. Each group receives an envelope: one SF neighborhood, one starting point, one instruction.<br><br><em style="color:#111827;">"Find your people. Go somewhere together. Share your location."</em><br><br>Groups use the Life360 app to share location with each other. The #circle-up channel fills with photos. A single landing spot draws everyone back as the evening winds down.<br><br>Strangers become colleagues before the work begins. By Day 1 morning, people arrive already knowing someone from a different team.</div>
+      <div class="eve-p-label">Design principles</div>
+      <div class="eve-principle"><div class="eve-dot"></div><span>Uses the product authentically — employees experience what their customers experience.</span></div>
+      <div class="eve-principle"><div class="eve-dot"></div><span>Genuinely fun without being manufactured fun — exploring a city with people you're about to spend two days with is a natural first move.</span></div>
+      <div class="eve-principle"><div class="eve-dot"></div><span>Closes the loop on the journey map concept: convergence → exploration → return.</span></div>
+      <div class="eve-principle"><div class="eve-dot"></div><span><strong>Opt-in only.</strong> Explicitly named as an invitation. People who want an early night are making the right choice.</span></div>
+    </div>
+    <div class="eve-card eve-d1">
+      <div class="eve-label">Day 1 evening</div>
+      <div class="eve-title">The earned dinner</div>
+      <div class="eve-body">Day 1 is the hardest day. By 5:30, the room has done real work. Some people have been awake since 4 AM east coast time. The dinner honors that.<br><br>Fourth and final cross-functional seating assignment. Family-style service. One brief leadership toast — two minutes, then they sit down and become colleagues again. No program after dinner. The gathering trusts people to decide what they need.</div>
+      <div class="eve-p-label">Design principles</div>
+      <div class="eve-principle"><div class="eve-dot"></div><span><strong>Fourth and final cross-functional seating.</strong> After tonight, people sit wherever they like.</span></div>
+      <div class="eve-principle"><div class="eve-dot"></div><span><strong>Family-style service.</strong> Shared plates. The act of passing food is a small enactment of the mission.</span></div>
+      <div class="eve-principle"><div class="eve-dot"></div><span><strong>No program after dinner.</strong> People have earned the right to rest. Ends at a reasonable hour — east coasters are on borrowed time.</span></div>
+    </div>
+  </div>
+
+  <!-- WHAT WE WON'T DO -->
+  <div class="ga-panel" id="tab-notdo">
+    <div class="intro-block">Parker's generous host makes bold choices about what a gathering is not. These boundaries are what make the design coherent.</div>
+    <div class="card" style="padding:0.75rem 1rem;">
+      <div class="nd-item"><span class="nd-x">✕</span><span><strong style="color:#111827;">Open with a state-of-the-company deck.</strong> That is not a gathering — it is a presentation with chairs. Leadership's job is one story and one real question.</span></div>
+      <div class="nd-item"><span class="nd-x">✕</span><span><strong style="color:#111827;">Allow organic seating.</strong> Self-sorting by function is the default. The design must override it — every time, including lunch.</span></div>
+      <div class="nd-item"><span class="nd-x">✕</span><span><strong style="color:#111827;">Use the pre-work to confirm a predetermined narrative.</strong> If the Digi-Analog synthesis reveals something uncomfortable, that is the most valuable output it can produce.</span></div>
+      <div class="nd-item"><span class="nd-x">✕</span><span><strong style="color:#111827;">Run manufactured tension sessions.</strong> The questions are drawn from Life360's real strategic tensions. People can tell the difference.</span></div>
+      <div class="nd-item"><span class="nd-x">✕</span><span><strong style="color:#111827;">Let leadership respond without committing to anything.</strong> The closing response names what changed and what happens next.</span></div>
+      <div class="nd-item"><span class="nd-x">✕</span><span><strong style="color:#111827;">Let Day 2 be a blank check.</strong> The tension question frame gives Day 2 meaning without taking away team autonomy.</span></div>
+      <div class="nd-item"><span class="nd-x">✕</span><span><strong style="color:#111827;">Publish the Commitments document and move on.</strong> Without the 30-day check-in, it becomes a record of good intentions.</span></div>
+      <div class="nd-item"><span class="nd-x">✕</span><span><strong style="color:#111827;">Run the plan when the room says otherwise.</strong> Plan tight, run loose. The session plans exist so the team can adapt freely — not so they have a script to follow when something better is happening.</span></div>
+    </div>
+    <div class="ritual">
+      <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#9ca3af;margin-bottom:0.4rem;">Plan tight, run loose</div>
+      <div class="ritual-title">The paradox of prepared spontaneity</div>
+      <div style="font-size:13px;line-height:1.75;color:#4b5563;">The most adaptive facilitators are always the most prepared ones. Every pivot option exists because we thought through failure modes in advance — which means that when something unexpected happens in the room, the team can respond freely rather than scrambling. The plan is not what we perform. It is what makes genuine presence possible.</div>
+    </div>
+  </div>
+
+  <!-- FRAMEWORKS -->
+  <div class="ga-panel" id="tab-frameworks">
+    <div class="intro-block">Four complementary traditions — not competing methodologies, but the same instinct in four different vocabularies. Together they give the Circle Up both philosophical grounding and practical structure.</div>
+    <div class="fw-grid">
+      <div class="fw-card"><div class="fw-name">The Art of Gathering</div><div class="fw-author">Priya Parker, 2018</div><div class="fw-desc">Most gatherings fail from a failure of purpose, not logistics. A generous host does invisible work in advance so the gathering can breathe. The first and last moments are the most powerful.</div><div class="fw-role">Governs: overall philosophy, opening and closing design, the "what we won't do" list.</div></div>
+      <div class="fw-card"><div class="fw-name">The Power of Ritual</div><div class="fw-author">Casper ter Kuile, 2020</div><div class="fw-desc">Repetition without intention is habit. When you bring presence and meaning to an activity, it becomes ritual. Secular communities can borrow meaning-making structures without the doctrine.</div><div class="fw-role">Governs: pre-work design, the opening reveal, the closing ritual.</div></div>
+      <div class="fw-card"><div class="fw-name">Appreciative Inquiry</div><div class="fw-author">Cooperrider &amp; Srivastva, 1987</div><div class="fw-desc">Human systems change as soon as inquiry begins. The first questions asked plant the seeds of change. Starting from what is working generates energy that deficit-based framing never can.</div><div class="fw-role">Governs: pre-work prompts, World Café question design, tension session framing.</div></div>
+      <div class="fw-card"><div class="fw-name">World Café Method</div><div class="fw-author">Brown &amp; Isaacs, 2005</div><div class="fw-desc">500 people cannot have one conversation — but they can have 100 conversations that feed into each other. Rotating small-group tables allow ideas to cross-pollinate at scale.</div><div class="fw-role">Governs: table conversation structure, the three-round question progression.</div></div>
+    </div>
+    <div class="fw-card" style="margin-bottom:1rem;">
+      <div class="fw-name">Digi-Analog Process</div><div class="fw-author">Organizational Systems Renewal, Seattle University</div>
+      <div class="fw-desc">A consensus-building method in which participants contribute short descriptors across several prompt categories (Digital phase). A facilitator weaves these across categories in unexpected combinations (Analog phase). The output belongs to everyone because everyone is in it.</div>
+      <div class="fw-role">Governs: pre-work collection, facilitator synthesis, the opening reveal, the Day 2 team connection frame.</div>
+    </div>
+    <div style="font-size:12px;color:#9ca3af;line-height:1.6;padding-top:1rem;border-top:0.5px solid #e5e7eb;">This framework is a starting point for conversation — the best gatherings are co-designed with the people who know the company from the inside. &nbsp;·&nbsp; Prepared by Maria Taydem, PMP &nbsp;·&nbsp; <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="771a16051e1603160e13121a37101a161e1b5914181a">[email&#160;protected]</a></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var tabs = document.querySelectorAll('[data-tab]');
+  var panels = document.querySelectorAll('.ga-panel');
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      var name = this.getAttribute('data-tab');
+      tabs.forEach(function(t) { t.classList.remove('active'); });
+      panels.forEach(function(p) { p.classList.remove('active'); });
+      this.classList.add('active');
+      var panel = document.getElementById('tab-' + name);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>

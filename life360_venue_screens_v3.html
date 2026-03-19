@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life360 Circle Up — Venue Screens</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#111827;font-family:'DM Sans',sans-serif;padding:1.5rem;}
+
+.vs-wrap{background:#0a0e16;border-radius:12px;overflow:hidden;max-width:780px;margin:0 auto;}
+.vs-nav{display:flex;background:#0d1117;border-bottom:0.5px solid #1a2332;padding:0 0.75rem;overflow-x:auto;}
+.vs-nav-btn{font-size:11px;padding:0.6rem 0.85rem;cursor:pointer;color:#6b7280;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s;}
+.vs-nav-btn.active{color:#f59e0b;border-bottom-color:#f59e0b;}
+.vs-screen{display:none;width:100%;}
+.vs-screen.active{display:block;}
+.vs-screen-header{padding:1rem 1.5rem 0.6rem;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:0.5px solid #111827;flex-wrap:wrap;gap:0.5rem;}
+.vs-screen-eyebrow{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#6b7280;margin-bottom:0.25rem;}
+.vs-screen-title{font-family:'Playfair Display',serif;font-size:18px;color:#f0ece4;font-weight:400;}
+.vs-screen-sub{font-size:12px;color:#9ca3af;font-style:italic;margin-top:2px;}
+.vs-screen-badge{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#9ca3af;background:#111827;border:0.5px solid #1f2937;border-radius:4px;padding:3px 8px;white-space:nowrap;align-self:flex-start;}
+
+.map-wrap{position:relative;width:100%;height:300px;}
+.map-wrap canvas{position:absolute;top:0;left:0;width:100%;height:100%;}
+
+.s1-controls{padding:0.75rem 1.5rem;display:flex;align-items:center;gap:0.85rem;border-top:0.5px solid #111827;}
+.s1-play{width:30px;height:30px;border-radius:50%;background:#f59e0b;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.s1-play:hover{background:#d97706;}
+.s1-play svg{width:11px;height:11px;fill:#0a0e16;}
+.s1-prog-wrap{flex:1;}
+.s1-prog-track{height:3px;background:#2d3748;border-radius:2px;cursor:pointer;}
+.s1-prog-fill{height:100%;background:#f59e0b;border-radius:2px;width:0%;transition:width .08s linear;}
+.s1-time-row{display:flex;justify-content:space-between;margin-top:5px;}
+.s1-time{font-size:12px;color:#d1d5db;font-weight:500;}
+.s1-speed{font-size:11px;color:#9ca3af;padding:3px 8px;border:0.5px solid #2d3748;border-radius:4px;background:transparent;cursor:pointer;}
+.s1-stats{display:flex;gap:1.5rem;padding:0.5rem 1.5rem 0.85rem;}
+.s1-stat-n{font-size:22px;font-weight:500;color:#f59e0b;line-height:1;}
+.s1-stat-l{font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;font-weight:500;}
+
+.s2-footer{padding:0.75rem 1.5rem 0.85rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;}
+.s2-leg{display:flex;align-items:center;gap:5px;font-size:11px;color:#9ca3af;font-weight:500;}
+.s2-leg-dot{width:9px;height:9px;border-radius:50%;}
+
+.s3-body{position:relative;width:100%;height:380px;overflow:hidden;background:#0a0e16;}
+.s3-canvas{position:absolute;top:0;left:0;width:100%;height:100%;}
+.s3-overlay-top{position:absolute;top:0;left:0;right:0;height:60px;background:linear-gradient(#0a0e16,transparent);pointer-events:none;z-index:2;}
+.s3-overlay-bot{position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,#0a0e16);pointer-events:none;z-index:2;}
+.s3-live{position:absolute;top:1rem;right:1.5rem;display:flex;align-items:center;gap:5px;font-size:11px;color:#9ca3af;font-weight:500;z-index:4;}
+.s3-pulse{width:7px;height:7px;border-radius:50%;background:#10b981;animation:blink 2s ease-in-out infinite;}
+.s3-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:3;pointer-events:none;}
+.s3-center-eyebrow{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#374151;margin-bottom:0.4rem;}
+.s3-center-text{font-family:'Playfair Display',serif;font-size:15px;color:#2d3748;font-style:italic;white-space:nowrap;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+
+.s4-body{padding:1.25rem 1.5rem 1rem;}
+.s4-big{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.s4-card{background:#0d1117;border:0.5px solid #1a2332;border-radius:12px;padding:1.25rem;text-align:center;}
+.s4-card-num{font-size:48px;font-weight:500;line-height:1;margin-bottom:0.3rem;}
+.s4-card-label{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#9ca3af;font-weight:500;}
+.s4-card.transit .s4-card-num{color:#f59e0b;}
+.s4-card.arrived .s4-card-num{color:#10b981;}
+.s4-bar-section{background:#0d1117;border:0.5px solid #1a2332;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem;}
+.s4-bar-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#9ca3af;margin-bottom:0.75rem;font-weight:500;}
+.s4-bar-wrap{height:8px;background:#1a2332;border-radius:4px;overflow:hidden;}
+.s4-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#f59e0b,#10b981);}
+.s4-bar-pct{font-size:12px;color:#d1d5db;margin-top:0.5rem;font-weight:500;}
+.s4-flights{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem;}
+.s4-flight-card{background:#0d1117;border:0.5px solid #1a2332;border-radius:8px;padding:0.75rem;text-align:center;}
+.s4-flight-num{font-size:24px;font-weight:500;color:#818cf8;line-height:1;}
+.s4-flight-label{font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;font-weight:500;}
+
+.s5-body{padding:1.25rem 1.5rem 1rem;}
+.s5-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.85rem;}
+.s5-region{background:#0d1117;border:0.5px solid #1a2332;border-radius:10px;padding:0.85rem 1rem;}
+.s5-region-name{font-size:12px;font-weight:500;color:#d1d5db;margin-bottom:0.5rem;}
+.s5-region-count{font-size:28px;font-weight:500;line-height:1;margin-bottom:0.4rem;}
+.s5-region-bar{height:4px;background:#1a2332;border-radius:2px;overflow:hidden;margin-bottom:0.4rem;}
+.s5-region-fill{height:100%;border-radius:2px;}
+.s5-region-cities{font-size:11px;color:#9ca3af;line-height:1.6;font-weight:500;}
+.s5-total-row{display:flex;justify-content:space-between;align-items:center;padding:0.65rem 0.85rem;background:#0d1117;border:0.5px solid #1a2332;border-radius:8px;}
+.s5-total-label{font-size:12px;color:#9ca3af;font-weight:500;}
+.s5-total-num{font-size:18px;font-weight:500;color:#f0ece4;}
+
+.vs-opt-note{padding:0.65rem 1.5rem;background:#080b10;display:flex;align-items:flex-start;gap:0.5rem;}
+.vs-opt-dot{width:7px;height:7px;border-radius:50%;background:#f59e0b55;border:0.5px solid #f59e0b88;flex-shrink:0;margin-top:3px;}
+.vs-opt-text{font-size:11px;color:#6b7280;line-height:1.6;font-weight:500;}
+</style>
+</head>
+<body>
+<div class="vs-wrap">
+  <div class="vs-nav">
+    <div class="vs-nav-btn active" onclick="showScreen(0,this)">Journey timelapse</div>
+    <div class="vs-nav-btn" onclick="showScreen(1,this)">Origin map</div>
+    <div class="vs-nav-btn" onclick="showScreen(2,this)">We are gathering</div>
+    <div class="vs-nav-btn" onclick="showScreen(3,this)">Live count</div>
+    <div class="vs-nav-btn" onclick="showScreen(4,this)">By region</div>
+  </div>
+
+  <div class="vs-screen active" id="sc0">
+    <div class="vs-screen-header">
+      <div><div class="vs-screen-eyebrow">Circle Up — Travel Day</div><div class="vs-screen-title">Close the Distance</div><div class="vs-screen-sub">24 hours before the gathering — opt-in travelers only</div></div>
+      <div class="vs-screen-badge">Live timelapse</div>
+    </div>
+    <div class="map-wrap"><canvas id="s1Canvas"></canvas></div>
+    <div class="s1-controls">
+      <button class="s1-play" id="s1PlayBtn" onclick="s1Toggle()">
+        <svg id="s1Icon" viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg>
+      </button>
+      <div class="s1-prog-wrap">
+        <div class="s1-prog-track" onclick="s1Scrub(event)"><div class="s1-prog-fill" id="s1Fill"></div></div>
+        <div class="s1-time-row">
+          <span class="s1-time">24h out</span>
+          <span class="s1-time" id="s1TimeLabel">24h out</span>
+          <span class="s1-time">Arrival</span>
+        </div>
+      </div>
+      <button class="s1-speed" onclick="s1CycleSpeed(this)">1×</button>
+    </div>
+    <div class="s1-stats">
+      <div><div class="s1-stat-n" id="s1DotCount">0</div><div class="s1-stat-l">Travelers</div></div>
+      <div><div class="s1-stat-n" id="s1ArrCount">0</div><div class="s1-stat-l">Arrived</div></div>
+      <div><div class="s1-stat-n" id="s1StateCount">0</div><div class="s1-stat-l">States</div></div>
+    </div>
+  </div>
+
+  <div class="vs-screen" id="sc1">
+    <div class="vs-screen-header">
+      <div><div class="vs-screen-eyebrow">Circle Up — Origins</div><div class="vs-screen-title">Where we come from</div><div class="vs-screen-sub">Opt-in participants by home city</div></div>
+      <div class="vs-screen-badge">Updated daily</div>
+    </div>
+    <div class="map-wrap"><canvas id="s2Canvas"></canvas></div>
+    <div class="s2-footer">
+      <div style="font-size:13px;color:#d1d5db;"><span style="color:#f59e0b;font-size:17px;font-weight:500;">412</span> people &nbsp;·&nbsp; <span style="color:#818cf8;font-size:17px;font-weight:500;">47</span> states</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <div class="s2-leg"><div class="s2-leg-dot" style="background:#6366f1"></div>1–5</div>
+        <div class="s2-leg"><div class="s2-leg-dot" style="background:#818cf8"></div>6–15</div>
+        <div class="s2-leg"><div class="s2-leg-dot" style="background:#f59e0b"></div>16+</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vs-screen" id="sc2">
+    <div class="vs-screen-header">
+      <div><div class="vs-screen-eyebrow">Circle Up — Arrival</div><div class="vs-screen-title">We are gathering</div><div class="vs-screen-sub">Your words — arriving like you are. The statement comes together in the room.</div></div>
+      <div class="vs-screen-badge">Ambient display</div>
+    </div>
+    <div class="s3-body">
+      <canvas class="s3-canvas" id="s3Canvas"></canvas>
+      <div class="s3-overlay-top"></div>
+      <div class="s3-overlay-bot"></div>
+      <div class="s3-live"><div class="s3-pulse"></div>Live responses</div>
+      <div class="s3-center">
+        <div class="s3-center-eyebrow">500 voices</div>
+        <div class="s3-center-text">Something is forming.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vs-screen" id="sc3">
+    <div class="vs-screen-header">
+      <div><div class="vs-screen-eyebrow">Circle Up — Travel Day</div><div class="vs-screen-title">Everyone's on their way</div></div>
+      <div class="vs-screen-badge">Updates every 30 min</div>
+    </div>
+    <div class="s4-body">
+      <div class="s4-big">
+        <div class="s4-card transit"><div class="s4-card-num">187</div><div class="s4-card-label">In transit</div></div>
+        <div class="s4-card arrived"><div class="s4-card-num">225</div><div class="s4-card-label">Arrived</div></div>
+      </div>
+      <div class="s4-bar-section">
+        <div class="s4-bar-label">Arrival progress</div>
+        <div class="s4-bar-wrap"><div class="s4-bar-fill" style="width:55%"></div></div>
+        <div class="s4-bar-pct">412 of 500 opted in &nbsp;·&nbsp; 55% arrived</div>
+      </div>
+      <div class="s4-flights">
+        <div class="s4-flight-card"><div class="s4-flight-num">63</div><div class="s4-flight-label">Flights landed</div></div>
+        <div class="s4-flight-card"><div class="s4-flight-num">31</div><div class="s4-flight-label">Driving in</div></div>
+        <div class="s4-flight-card"><div class="s4-flight-num">12</div><div class="s4-flight-label">Local</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vs-screen" id="sc4">
+    <div class="vs-screen-header">
+      <div><div class="vs-screen-eyebrow">Circle Up — Origins</div><div class="vs-screen-title">By region</div></div>
+      <div class="vs-screen-badge">Opt-in participants</div>
+    </div>
+    <div class="s5-body">
+      <div class="s5-grid">
+        <div class="s5-region"><div class="s5-region-name">West Coast</div><div class="s5-region-count" style="color:#6366f1">124</div><div class="s5-region-bar"><div class="s5-region-fill" style="width:100%;background:#6366f1"></div></div><div class="s5-region-cities">San Francisco · Seattle · Los Angeles · Portland</div></div>
+        <div class="s5-region"><div class="s5-region-name">Southeast</div><div class="s5-region-count" style="color:#f59e0b">89</div><div class="s5-region-bar"><div class="s5-region-fill" style="width:72%;background:#f59e0b"></div></div><div class="s5-region-cities">Atlanta · Nashville · Charlotte · Miami</div></div>
+        <div class="s5-region"><div class="s5-region-name">Northeast</div><div class="s5-region-count" style="color:#10b981">78</div><div class="s5-region-bar"><div class="s5-region-fill" style="width:63%;background:#10b981"></div></div><div class="s5-region-cities">New York · Boston · Philadelphia · DC</div></div>
+        <div class="s5-region"><div class="s5-region-name">Midwest</div><div class="s5-region-count" style="color:#818cf8">67</div><div class="s5-region-bar"><div class="s5-region-fill" style="width:54%;background:#818cf8"></div></div><div class="s5-region-cities">Chicago · Minneapolis · Columbus · Detroit</div></div>
+        <div class="s5-region"><div class="s5-region-name">Southwest</div><div class="s5-region-count" style="color:#f472b6">42</div><div class="s5-region-bar"><div class="s5-region-fill" style="width:34%;background:#f472b6"></div></div><div class="s5-region-cities">Austin · Phoenix · Denver · Dallas</div></div>
+        <div class="s5-region"><div class="s5-region-name">International</div><div class="s5-region-count" style="color:#34d399">12</div><div class="s5-region-bar"><div class="s5-region-fill" style="width:10%;background:#34d399"></div></div><div class="s5-region-cities">Canada · UK · remote global</div></div>
+      </div>
+      <div class="s5-total-row"><div class="s5-total-label">Total opted-in participants</div><div class="s5-total-num">412 <span style="font-size:13px;color:#6b7280;font-weight:400">of 500</span></div></div>
+    </div>
+  </div>
+
+  <div class="vs-opt-note">
+    <div class="vs-opt-dot"></div>
+    <div class="vs-opt-text">All screens display opt-in data only — anonymous dots, no names, no stored routes. Participation is chosen, not assumed. Privacy by design.</div>
+  </div>
+</div>
+
+<script>
+function showScreen(idx,btn){
+  document.querySelectorAll('.vs-screen').forEach((s,i)=>s.classList.toggle('active',i===idx));
+  document.querySelectorAll('.vs-nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(idx===1)drawOriginMap();
+  if(idx===2)startWordCloud();
+}
+
+const DEST={lat:37.77,lng:-122.42,label:'San Francisco',sub:'Circle Up venue'};
+function project(lat,lng,w,h){return{x:((lng+125)/59)*w,y:((50-lat)/26)*h};}
+function seededRand(s){let v=s;return()=>{v=(v*1664525+1013904223)&0xffffffff;return(v>>>0)/0xffffffff;};}
+
+const STATES=[
+  [47.5,-122.3],[37.7,-122.4],[34.05,-118.2],[39.7,-104.9],[41.8,-87.6],
+  [42.3,-71.08],[40.7,-74.0],[33.7,-84.4],[29.7,-95.3],[32.7,-96.7],
+  [45.5,-122.6],[44.97,-93.2],[41.25,-95.93],[39.9,-75.16],[38.9,-77.03],
+  [35.2,-80.8],[36.1,-115.17],[33.4,-112.07],[43.6,-116.2],[47.6,-117.4],
+  [30.3,-81.6],[27.94,-82.45],[25.77,-80.19],[30.26,-97.74],[35.46,-97.51],
+  [39.09,-94.57],[38.25,-85.75],[35.14,-90.04],[32.29,-90.18],
+  [30.45,-91.18],[44.06,-121.3],[46.87,-96.78],[43.61,-72.97],[42.35,-72.1],
+  [41.76,-72.68],[40.73,-74.17],[39.95,-82.99],[41.49,-81.69],[42.88,-78.87],
+  [43.04,-76.14],[39.16,-86.52],[40.16,-85.38],[41.59,-93.62],[43.04,-108.5],
+  [39.73,-89.65],[44.94,-93.09],[46.87,-96.7],[48.23,-101.29],[44.08,-103.2],
+  [40.76,-111.89],[40.23,-111.65]
+];
+
+const US_OUTLINE=[
+  [48.9,-95],[49.0,-110],[49.0,-123.5],[48.5,-124.7],[47.3,-124.3],
+  [46.2,-124.1],[45.5,-124.0],[42.8,-124.5],[41.7,-124.2],[40.4,-124.4],
+  [38.9,-123.7],[37.8,-122.5],[37.5,-122.1],[36.6,-121.9],[35.7,-121.3],
+  [35.2,-120.9],[34.4,-120.0],[34.0,-119.0],[33.4,-118.4],[32.7,-117.2],
+  [32.5,-117.1],[32.5,-114.8],[31.3,-111.0],[31.3,-106.6],[31.8,-106.5],
+  [29.7,-104.7],[29.3,-103.2],[29.0,-101.0],[26.0,-97.3],[25.9,-97.1],
+  [25.9,-80.1],[27.0,-80.1],[29.5,-81.4],[30.7,-81.4],[32.0,-80.9],
+  [32.6,-79.9],[33.8,-78.5],[34.7,-76.5],[35.2,-75.5],[35.9,-75.5],
+  [36.5,-76.0],[37.0,-75.9],[37.9,-75.4],[38.3,-75.1],[38.9,-74.9],
+  [39.4,-74.2],[40.0,-73.9],[40.6,-72.0],[41.0,-71.8],[41.2,-70.1],
+  [41.5,-70.0],[42.0,-70.0],[42.9,-70.7],[43.2,-70.7],[44.0,-68.0],
+  [44.8,-67.0],[45.2,-67.2],[47.2,-67.8],[47.3,-69.2],[45.3,-71.5],
+  [45.0,-74.7],[43.6,-76.8],[42.9,-78.9],[42.6,-79.9],[42.3,-83.0],
+  [41.7,-83.5],[42.3,-83.0],[42.3,-86.5],[45.8,-84.7],[46.5,-84.1],
+  [46.1,-83.9],[46.7,-85.5],[46.9,-88.0],[47.4,-90.0],[48.0,-92.0],
+  [48.1,-93.4],[48.9,-95]
+];
+
+function drawUSBase(ctx,w,h){
+  ctx.save();
+  ctx.beginPath();
+  const s0=project(US_OUTLINE[0][0],US_OUTLINE[0][1],w,h);
+  ctx.moveTo(s0.x,s0.y);
+  US_OUTLINE.forEach(p=>{const pp=project(p[0],p[1],w,h);ctx.lineTo(pp.x,pp.y);});
+  ctx.closePath();
+  ctx.fillStyle='#111827';ctx.fill();
+  ctx.strokeStyle='#3d5a80';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.strokeStyle='#1a2535';ctx.lineWidth=0.5;
+  for(let la=25;la<=50;la+=5){const y=project(la,-95,w,h).y;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  for(let lo=-125;lo<=-65;lo+=10){const x=project(35,lo,w,h).x;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+  ctx.restore();
+}
+
+function drawDest(ctx,w,h,pulse){
+  const dp=project(DEST.lat,DEST.lng,w,h);
+  ctx.beginPath();ctx.arc(dp.x,dp.y,10+pulse*4,0,Math.PI*2);
+  ctx.strokeStyle=`rgba(245,158,11,${0.2+pulse*0.12})`;ctx.lineWidth=1.5;ctx.stroke();
+  ctx.beginPath();ctx.arc(dp.x,dp.y,5,0,Math.PI*2);ctx.fillStyle='#f59e0b';ctx.fill();
+  ctx.fillStyle='#fbbf24';ctx.font='600 12px "DM Sans",sans-serif';
+  ctx.fillText(DEST.label,dp.x+12,dp.y-5);
+  ctx.fillStyle='#9ca3af';ctx.font='500 11px "DM Sans",sans-serif';
+  ctx.fillText(DEST.sub,dp.x+12,dp.y+8);
+  return dp;
+}
+
+const s1c=document.getElementById('s1Canvas');
+const s1x=s1c.getContext('2d');
+let s1p=0,s1playing=false,s1frame=null,s1lastT=null,s1speedIdx=0;
+const s1speeds=[1,2,4],s1spLabels=['1×','2×','4×'];
+const r1=seededRand(42);
+const DOTS=[];
+STATES.forEach(base=>{
+  const cnt=Math.floor(r1()*10)+2;
+  for(let j=0;j<cnt;j++)DOTS.push({lat:base[0]+(r1()-.5)*2,lng:base[1]+(r1()-.5)*2,start:r1()*.65,dur:.25+r1()*.3});
+});
+function s1Resize(){const r=s1c.parentElement.getBoundingClientRect();s1c.width=r.width;s1c.height=300;}
+function lerp(a,b,t){return a+(b-a)*t;}
+function easeIO(t){return t<.5?2*t*t:-1+(4-2*t)*t;}
+function s1Draw(p){
+  const w=s1c.width,h=s1c.height;
+  s1x.fillStyle='#0a0e16';s1x.fillRect(0,0,w,h);
+  drawUSBase(s1x,w,h);
+  const pulse=.5+.5*Math.sin(Date.now()/400);
+  const dp=drawDest(s1x,w,h,pulse);
+  let inT=0,arr=0;
+  DOTS.forEach((d,i)=>{
+    const op=project(d.lat,d.lng,w,h);
+    const lt=Math.max(0,Math.min(1,(p-d.start)/d.dur));
+    if(p<d.start){s1x.beginPath();s1x.arc(op.x,op.y,2,0,Math.PI*2);s1x.fillStyle='#6366f155';s1x.fill();return;}
+    if(lt>=1){arr++;s1x.beginPath();s1x.arc(dp.x+(i%9-4)*3.5,dp.y+(Math.floor(i/9)%6-2.5)*3.5,2.5,0,Math.PI*2);s1x.fillStyle='#10b981cc';s1x.fill();return;}
+    inT++;
+    const e=easeIO(lt),cx=lerp(op.x,dp.x,e),cy=lerp(op.y,dp.y,e);
+    s1x.beginPath();s1x.moveTo(op.x,op.y);s1x.lineTo(cx,cy);
+    s1x.strokeStyle=`rgba(245,158,11,${.07+e*.12})`;s1x.lineWidth=.9;s1x.stroke();
+    s1x.beginPath();s1x.arc(cx,cy,3.5,0,Math.PI*2);s1x.fillStyle=`rgba(245,158,11,${.6+e*.4})`;s1x.fill();
+    s1x.beginPath();s1x.arc(cx,cy,7,0,Math.PI*2);s1x.fillStyle=`rgba(245,158,11,${.03+e*.06})`;s1x.fill();
+  });
+  document.getElementById('s1DotCount').textContent=inT+arr;
+  document.getElementById('s1ArrCount').textContent=arr;
+  document.getElementById('s1StateCount').textContent=Math.min(Math.floor(p*47)+1,47);
+  const hrs=Math.round(24*(1-p));
+  document.getElementById('s1TimeLabel').textContent=hrs>0?hrs+'h out':'Arrival';
+}
+function s1Anim(ts){
+  if(!s1playing)return;
+  if(!s1lastT)s1lastT=ts;
+  const d=(ts-s1lastT)/1000;s1lastT=ts;
+  s1p=Math.min(1,s1p+d*.05*s1speeds[s1speedIdx]);
+  document.getElementById('s1Fill').style.width=(s1p*100)+'%';
+  s1Draw(s1p);
+  if(s1p<1)s1frame=requestAnimationFrame(s1Anim);
+  else{s1playing=false;s1UpdateBtn();s1lastT=null;}
+}
+function s1Toggle(){if(s1p>=1)s1p=0;s1playing=!s1playing;s1UpdateBtn();if(s1playing){s1lastT=null;s1frame=requestAnimationFrame(s1Anim);}else cancelAnimationFrame(s1frame);}
+function s1UpdateBtn(){document.getElementById('s1Icon').innerHTML=s1playing?'<rect x="2" y="1" width="2.5" height="8"/><rect x="5.5" y="1" width="2.5" height="8"/>':'<polygon points="2,1 9,5 2,9"/>';}
+function s1Scrub(e){const r=e.currentTarget.getBoundingClientRect();s1p=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));document.getElementById('s1Fill').style.width=(s1p*100)+'%';s1Draw(s1p);}
+function s1CycleSpeed(btn){s1speedIdx=(s1speedIdx+1)%s1speeds.length;btn.textContent=s1spLabels[s1speedIdx];}
+
+const s2c=document.getElementById('s2Canvas');
+const s2x=s2c.getContext('2d');
+function drawOriginMap(){
+  const r=s2c.parentElement.getBoundingClientRect();s2c.width=r.width;s2c.height=300;
+  const w=s2c.width,h=s2c.height;
+  s2x.fillStyle='#0a0e16';s2x.fillRect(0,0,w,h);
+  drawUSBase(s2x,w,h);
+  const r2=seededRand(77);
+  STATES.forEach(base=>{
+    const cnt=Math.floor(r2()*18)+2;
+    const pp=project(base[0]+(r2()-.5)*.4,base[1]+(r2()-.5)*.4,w,h);
+    const size=cnt>15?7:cnt>7?5:3;
+    const col=cnt>15?'#f59e0b':cnt>7?'#818cf8':'#6366f1';
+    if(cnt>8){s2x.beginPath();s2x.arc(pp.x,pp.y,size+5,0,Math.PI*2);s2x.fillStyle=col+'22';s2x.fill();}
+    s2x.beginPath();s2x.arc(pp.x,pp.y,size,0,Math.PI*2);s2x.fillStyle=col+'ee';s2x.fill();
+  });
+  drawDest(s2x,w,h,0.5);
+}
+
+const WORDS=['care','curious','connected','close','trust','together','follow through','honest','intentional','we show up','belonging','present','real','proud','mission','committed','transparent','collaborative','human','accountable','families','keeping close','innovative','driven','warm','dependable','creative','inclusive','purposeful','genuine','reliable','bold','safety','peace of mind','community','growth','meaningful','authentic'];
+const COLORS=['#6366f1','#818cf8','#f59e0b','#fbbf24','#10b981','#34d399','#6ee7b7','#93c5fd','#c4b5fd','#f9a8d4'];
+const s3c=document.getElementById('s3Canvas');
+const s3x=s3c.getContext('2d');
+let s3particles=[],s3running=false,s3raf=null;
+function s3Resize(){const r=s3c.parentElement.getBoundingClientRect();s3c.width=r.width;s3c.height=380;}
+function makeParticle(w,h){
+  const word=WORDS[Math.floor(Math.random()*WORDS.length)];
+  const size=Math.floor(Math.random()*14)+11;
+  const col=COLORS[Math.floor(Math.random()*COLORS.length)];
+  const x=Math.random()*w*0.8+w*0.1;
+  const vy=(Math.random()*.4+.15)*(Math.random()<.5?1:-1);
+  const vx=(Math.random()*.3-.15);
+  return{word,size,col,x,y:h/2+(Math.random()-0.5)*h*.6,vx,vy,life:0,maxLife:180+Math.random()*200};
+}
+function s3Draw(){
+  if(!s3running)return;
+  const w=s3c.width,h=s3c.height;
+  s3x.fillStyle='rgba(10,14,22,0.12)';s3x.fillRect(0,0,w,h);
+  if(Math.random()<0.06)s3particles.push(makeParticle(w,h));
+  if(s3particles.length>40)s3particles.splice(0,5);
+  s3particles.forEach(p=>{
+    p.life++;p.x+=p.vx;p.y+=p.vy;
+    const op=p.life<30?p.life/30:p.life>p.maxLife-30?(p.maxLife-p.life)/30:1;
+    s3x.save();s3x.globalAlpha=op*0.75;
+    s3x.font=`${p.size}px "DM Sans",sans-serif`;s3x.fillStyle=p.col;
+    s3x.fillText(p.word,p.x,p.y);s3x.restore();
+    if(p.y<-20)p.y=h+20;if(p.y>h+20)p.y=-20;
+    if(p.x<-100)p.x=w+100;if(p.x>w+100)p.x=-100;
+  });
+  s3particles=s3particles.filter(p=>p.life<p.maxLife);
+  s3raf=requestAnimationFrame(s3Draw);
+}
+function startWordCloud(){
+  if(s3running)return;
+  s3Resize();s3x.fillStyle='#0a0e16';s3x.fillRect(0,0,s3c.width,s3c.height);
+  for(let i=0;i<18;i++){const p=makeParticle(s3c.width,s3c.height);p.life=Math.floor(Math.random()*80);s3particles.push(p);}
+  s3running=true;s3raf=requestAnimationFrame(s3Draw);
+}
+
+window.addEventListener('resize',()=>{s1Resize();s1Draw(s1p);if(s3running)s3Resize();});
+s1Resize();s1Draw(0);
+</script>
+</body>
+</html>

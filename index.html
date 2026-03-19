@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maria Taydem — Gathering Design & Program Leadership Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a2b4a;
+  --teal: #0f6e56;
+  --amber: #854f0b;
+  --purple: #534ab7;
+  --text: #1f2937;
+  --text-mid: #4b5563;
+  --text-light: #9ca3af;
+  --bg: #f9fafb;
+  --bg2: #f3f4f6;
+  --border: #e5e7eb;
+  --white: #fff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); font-size: 16px; line-height: 1.6; }
+
+/* HEADER */
+header {
+  background: var(--navy);
+  padding: 2.5rem 2rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--purple), var(--amber));
+}
+.header-inner { max-width: 860px; margin: 0 auto; }
+.header-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+}
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+.header-sub {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 1.5rem;
+}
+.header-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.tag {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.7);
+}
+
+/* NAV */
+nav {
+  background: var(--navy);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 0 2rem;
+}
+.nav-inner { max-width: 860px; margin: 0 auto; display: flex; gap: 0; }
+nav a {
+  display: block;
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+nav a:hover { color: var(--white); }
+nav a.active { color: var(--white); border-bottom-color: #2a9d8f; }
+
+/* MAIN */
+main { max-width: 860px; margin: 0 auto; padding: 3rem 2rem 4rem; }
+section { margin-bottom: 3.5rem; }
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 1rem;
+}
+
+/* BIO */
+.bio-block {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 2rem;
+  align-items: start;
+  padding: 2rem;
+  background: var(--bg);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.bio-photo {
+  width: 160px;
+  height: 160px;
+  border-radius: 8px;
+  background: var(--bg2);
+  border: 2px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: var(--text-light);
+  font-size: 0.75rem;
+  text-align: center;
+}
+.bio-photo-placeholder { font-size: 2rem; }
+.bio-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.15rem;
+}
+.bio-content .bio-title {
+  font-size: 0.85rem;
+  color: var(--teal);
+  font-weight: 500;
+  margin-bottom: 0.85rem;
+}
+.bio-content p {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+  margin-bottom: 0.75rem;
+}
+.bio-content p:last-child { margin-bottom: 0; }
+
+/* PORTFOLIO CARDS */
+.portfolio-grid { display: flex; flex-direction: column; gap: 1.25rem; }
+.portfolio-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--white);
+  transition: box-shadow .2s;
+}
+.portfolio-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.card-header {
+  padding: 1.25rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.card-header-left h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 600;div class="bio-photo">
+  color: var(--navy);
+  margin-bottom: 0.2rem;
+}
+.card-header-left .card-sub {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-style: italic;
+}
+.card-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background .15s;
+}
+.card-link.primary {
+  background: var(--navy);
+  color: var(--white);
+}
+.card-link.primary:hover { background: #243a5e; }
+.card-link.secondary {
+  background: var(--bg2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.card-link.secondary:hover { background: var(--border); }
+.card-link.teal {
+  background: var(--teal);
+  color: var(--white);
+}
+.card-link.teal:hover { background: #0a5a44; }
+.card-body { padding: 1.25rem 1.5rem; }
+.card-body p {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+  margin-bottom: 0.75rem;
+}
+.card-body p:last-child { margin-bottom: 0; }
+.card-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.highlight-chip {
+  font-size: 0.72rem;
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: var(--bg2);
+  color: var(--text-mid);
+  border: 1px solid var(--border);
+}
+
+/* CREDENTIALS */
+.creds-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.cred-card {
+  padding: 1rem 1.25rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.cred-card h4 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 0.2rem;
+}
+.cred-card p {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+/* CONTACT */
+.contact-band {
+  background: var(--navy);
+  border-radius: 8px;
+  padding: 2rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.contact-band h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+.contact-band p {
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.65);
+  max-width: 320px;
+}
+.contact-details { text-align: right; }
+.contact-details a {
+  display: block;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.75;
+}
+.contact-details a:hover { color: #2a9d8f; }
+.contact-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2a9d8f;
+  font-weight: 600;
+  margin-top: 0.35rem;
+}
+.contact-label:first-child { margin-top: 0; }
+
+/* FOOTER */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 1rem 2rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  header h1 { font-size: 1.8rem; }
+  .bio-block { grid-template-columns: 1fr; }
+  .bio-photo { width: 100%; height: 120px; }
+  .creds-grid { grid-template-columns: 1fr; }
+  .contact-band { text-align: center; }
+  .contact-details { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-eyebrow">Portfolio</div>
+    <h1>Maria Taydem</h1>
+    <div class="header-sub">Gathering Design &nbsp;·&nbsp; Program Leadership &nbsp;·&nbsp; Learning Experience</div>
+    <div class="header-tags">
+      <span class="tag">PMP Certified</span>
+      <span class="tag">Ph.D.</span>
+      <span class="tag">Knoxville, TN</span>
+      <span class="tag">Open to remote roles</span>
+    </div>
+  </div>
+</header>
+<nav>
+  <div class="nav-inner">
+    <a href="#about" class="active">About</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#credentials">Credentials</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">About</div>
+   <img src="photo.jpg" alt="Maria Taydem" style="width:160px;height:160px;border-radius:8px;object-fit:cover;display:block;">
+      <div class="bio-content">
+        <h3>Maria Taydem, PMP</h3>
+        <div class="bio-title">Gathering Designer &nbsp;·&nbsp; Program Manager &nbsp;·&nbsp; Community Builder</div>
+        <p>I believe that how a company gathers internally is just as important as how it shows up externally. I have spent twenty years thinking about what makes people feel genuinely connected — through pastoral studies, organizational systems renewal, program management, and the practical work of designing experiences where something real happens.</p>
+        <p>My background spans higher education leadership, federal program management, and K-12 consulting. I bring PMP-certified operational rigor alongside a community formation lens that most event professionals don't have — and I design gatherings that produce not just a feeling, but something that outlasts the room.</p>
+        <p>When I'm not designing gatherings, I run <a href="#" style="color:var(--teal);font-weight:500;">Taydem Process Co.</a>, helping small businesses build the workflow systems that let them grow without everything depending on one person.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="section-label">Portfolio</div>
+    <h2>Selected work</h2>
+    <div class="portfolio-grid">
+
+      <div class="portfolio-card">
+        <div class="card-header">
+          <div class="card-header-left">
+            <h3>Close the Distance — Life360 Circle Up</h3>
+            <div class="card-sub">Sample gathering design framework · Full company offsite · ~500 attendees · 2 days</div>
+          </div>
+          <div class="card-links">
+            <a href="life360_circle_up_framework.html" class="card-link primary" target="_blank">&#8594; Interactive framework</a>
+            <a href="life360_venue_screens_v3.html" class="card-link teal" target="_blank">&#9654; Venue screens</a>
+            <a href="Life360_CircleUp_Taydem_v2.pdf" class="card-link secondary" target="_blank">&#8595; PDF</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>A two-day gathering design framework built specifically for Life360's Circle Up — their annual full-company offsite. The design starts from a single question: not "what do we want people to know when they leave" but "what do we want them to feel, decide, and build — and what has to be true for that to happen?"</p>
+          <p>The framework includes a Digi-Analog pre-work synthesis (collecting 500 voices before anyone arrives), World Café cross-functional conversations, four tension sessions built from Life360's real 2025 strategic priorities, a two-day arc with designed social moments, and a Circle Up Commitments document that turns the gathering into a turning point. Also includes an opt-in journey map concept using Life360's own product to show travelers converging on San Francisco in real time.</p>
+          <div class="card-highlights">
+            <span class="highlight-chip">Priya Parker framework</span>
+            <span class="highlight-chip">Appreciative Inquiry</span>
+            <span class="highlight-chip">World Café method</span>
+            <span class="highlight-chip">Digi-Analog process</span>
+            <span class="highlight-chip">Plan tight, run loose</span>
+            <span class="highlight-chip">Pre-work design</span>
+            <span class="highlight-chip">Session plans + pivots</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card">
+        <div class="card-header">
+          <div class="card-header-left">
+            <h3>MEISPP Intern Onboarding Program</h3>
+            <div class="card-sub">Oak Ridge Associated Universities · 60 interns · 40-hour program · Washington DC culminating event</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Designed a 40-hour multi-day onboarding program for the Minority Educational Institution Student Partnership Program at ORAU. Built a clear arc across multiple days with pre-work, post-work, professional development workshops, and DOE speakers — culminating in an on-site gathering in Washington DC before interns dispersed to sites across the country.</p>
+          <p>Coordinated with program leadership to ensure the design met organizational goals, met with all presenters to establish unified vision, and designed preparatory webinars so interns arrived ready and confident. Also laid the foundations for the Ready2Work program, now available to all DOE interns and new hires.</p>
+          <div class="card-highlights">
+            <span class="highlight-chip">End-to-end design</span>
+            <span class="highlight-chip">Speaker coordination</span>
+            <span class="highlight-chip">Pre-work architecture</span>
+            <span class="highlight-chip">Learning outcome design</span>
+            <span class="highlight-chip">Federal program context</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card">
+        <div class="card-header">
+          <div class="card-header-left">
+            <h3>Northwestern University Splash Event</h3>
+            <div class="card-sub">Materials Research Center · 500+ students · 50+ classes · Full-day event production</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Coordinated Northwestern's Splash event following the MIT Splash format: a full-day learning extravaganza in which graduate and undergraduate students led short classes for 500+ area middle and high school students across 50+ sessions. Managed end-to-end logistics including funding, catering, venue, registration platform, and on-site coordination.</p>
+          <div class="card-highlights">
+            <span class="highlight-chip">Large-scale event production</span>
+            <span class="highlight-chip">Budget management</span>
+            <span class="highlight-chip">Vendor coordination</span>
+            <span class="highlight-chip">Community outreach</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section id="credentials">
+    <div class="section-label">Credentials</div>
+    <h2>Background &amp; training</h2>
+    <div class="creds-grid">
+      <div class="cred-card">
+        <h4>PMP Certification</h4>
+        <p>Project Management Institute</p>
+      </div>
+      <div class="cred-card">
+        <h4>Ph.D., Chemistry</h4>
+        <p>University of North Carolina, Chapel Hill</p>
+      </div>
+      <div class="cred-card">
+        <h4>M.A., Pastoral Studies</h4>
+        <p>Seattle University · Community formation & organizational systems renewal</p>
+      </div>
+      <div class="cred-card">
+        <h4>MicroMasters, Leading Educational Innovation</h4>
+        <p>University of Michigan</p>
+      </div>
+      <div class="cred-card">
+        <h4>Baldrige Examiner</h4>
+        <p>ILPEx — two K-12 school districts</p>
+      </div>
+      <div class="cred-card">
+        <h4>Fulbright Scholar</h4>
+        <p>Technische Universitaet Muenchen, Germany</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTS -->
+  <section id="documents">
+    <div class="section-label">Documents</div>
+    <h2>Resume &amp; materials</h2>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <a href="Life360_Resume_Taydem_v3.docx" class="card-link primary" style="font-size:0.9rem;padding:0.6rem 1.25rem;">&#8595; Resume (Word)</a>
+      <a href="Life360_CoverLetter_Taydem_v2.docx" class="card-link secondary" style="font-size:0.9rem;padding:0.6rem 1.25rem;">&#8595; Cover letter (Word)</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-band">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Whether you're building a gathering, designing a program, or just want to talk about what makes people feel genuinely connected.</p>
+      </div>
+      <div class="contact-details">
+        <div class="contact-label">Email</div>
+        <a href="mailto:mariataydem@gmail.com">mariataydem@gmail.com</a>
+        <div class="contact-label">Phone</div>
+        <a href="tel:8654318067">865-431-8067</a>
+        <div class="contact-label">Location</div>
+        <a>Knoxville, TN &nbsp;·&nbsp; Remote-friendly</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Maria Taydem, PMP &nbsp;·&nbsp; Knoxville, TN &nbsp;·&nbsp; mariataydem@gmail.com
+</footer>
+
+<script>
+// Smooth scroll + active nav
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+    link.classList.add('active');
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+</body>
+</html>
